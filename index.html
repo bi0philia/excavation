@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXCAVATION #2026 — Anticipatory Media Archaeology Probe</title>
+  <style>
+    :root {
+      --paper: #F5F2EB;
+      --paper-elevated: #FBF9F4;
+      --ink: #1A1917;
+      --ink-muted: #5C5850;
+      --ink-faint: #8C867B;
+      --rule: #D5CFC2;
+      --rule-strong: #1A1917;
+      --oxide: #9B3A26;
+      --oxide-soft: rgba(155, 58, 38, 0.11);
+      --slate: #2E5250;
+      --slate-soft: rgba(46, 82, 80, 0.10);
+      --ochre: #9A6B22;
+      --ochre-soft: rgba(154, 107, 34, 0.13);
+      --font-serif: "Iowan Old Style", "Georgia", "Noto Serif KR", "Batang", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+      --font-mono: "SFMono-Regular", "JetBrains Mono", "Consolas", "D2Coding", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle archival grid texture */
+    body {
+      background-image:
+        linear-gradient(to right, rgba(26, 25, 23, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 25, 23, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Top Institution Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--oxide);
+      display: inline-block;
+      animation: pulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-elevated);
+    }
+
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-toggle button.active {
+      background: var(--ink);
+      color: var(--paper-elevated);
+    }
+
+    /* Masthead */
+    .masthead {
+      padding: 28px 0 22px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--oxide);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4.5vw, 42px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 740px;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    /* Chamber Section */
+    .chamber {
+      margin-top: 26px;
+      background: var(--paper-elevated);
+      border: 1px solid var(--rule);
+      padding: 24px;
+      position: relative;
+    }
+
+    .section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .prompt-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .prompt-pill {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .prompt-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    textarea#specimenInput {
+      width: 100%;
+      min-height: 148px;
+      padding: 16px 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.7;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    textarea#specimenInput:focus {
+      border-color: var(--ink);
+    }
+
+    textarea#specimenInput::placeholder {
+      color: var(--ink-faint);
+      font-style: italic;
+    }
+
+    /* Live Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-top: none;
+    }
+
+    @media (max-width: 720px) {
+      .telemetry-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tele-cell {
+      background: var(--paper);
+      padding: 10px 12px;
+    }
+
+    .tele-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 3px;
+    }
+
+    .tele-value {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .tele-value.accent-oxide { color: var(--oxide); }
+    .tele-value.accent-slate { color: var(--slate); }
+
+    .chamber-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .chamber-hint {
+      font-size: 12.5px;
+      color: var(--ink-faint);
+      font-family: var(--font-mono);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border: 1px solid var(--rule-strong);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.btn-primary {
+      background: var(--ink);
+      color: var(--paper-elevated);
+    }
+
+    button.btn-primary:hover {
+      background: var(--oxide);
+      border-color: var(--oxide);
+    }
+
+    button.btn-secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    button.btn-secondary:hover {
+      background: var(--paper);
+    }
+
+    button.btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Specimen Dossier (Academic Plate) */
+    .dossier {
+      margin-top: 34px;
+      background: #FFFFFF;
+      border: 1px solid var(--rule-strong);
+      padding: 32px;
+      display: none;
+      box-shadow: 0 10px 30px rgba(26, 25, 23, 0.05);
+    }
+
+    .dossier.visible {
+      display: block;
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .plate-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--rule-strong);
+      flex-wrap: wrap;
+    }
+
+    .plate-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--oxide);
+      margin-bottom: 4px;
+    }
+
+    .plate-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .taxon-badge {
+      border: 1.5px solid var(--oxide);
+      color: var(--oxide);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    .taxon-badge strong {
+      display: block;
+      font-size: 13px;
+      margin-top: 2px;
+      font-style: italic;
+      font-family: var(--font-serif);
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    @media (max-width: 720px) {
+      .meta-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 10px;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .meta-item strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Stratigraphy: Surface vs Erased */
+    .strata-block {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .strata-block { grid-template-columns: 1fr; }
+    }
+
+    .strata-card {
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      background: var(--paper-elevated);
+    }
+
+    .strata-card h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 6px;
+    }
+
+    .surface-text {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .erased-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .erased-chip {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--oxide-soft);
+      color: var(--oxide);
+      padding: 3px 8px;
+      border: 1px dashed rgba(155, 58, 38, 0.35);
+      text-decoration: line-through;
+    }
+
+    .erased-empty {
+      font-size: 13px;
+      color: var(--ink-faint);
+      font-style: italic;
+    }
+
+    /* SVG Figures */
+    .figure-section {
+      margin-top: 26px;
+      border: 1px solid var(--rule);
+      padding: 18px;
+      background: #FCFBF8;
+    }
+
+    .figure-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .figure-caption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .figure-legend {
+      display: flex;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+    }
+
+    .svg-grid {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 760px) {
+      .svg-grid { grid-template-columns: 1fr; }
+    }
+
+    .svg-box {
+      border: 1px solid var(--rule);
+      background: #FFFFFF;
+      padding: 10px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Anthropological Field Notes */
+    .field-notes {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .field-notes-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 14px;
+    }
+
+    .notes-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .notes-columns { grid-template-columns: 1fr; }
+    }
+
+    .note-block h4 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+
+    .note-block p {
+      margin: 0 0 14px;
+      font-size: 13.8px;
+      color: var(--ink-muted);
+      line-height: 1.72;
+    }
+
+    .dossier-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Session Archive Shelf */
+    .archive-shelf {
+      margin-top: 30px;
+      display: none;
+    }
+
+    .archive-shelf.visible { display: block; }
+
+    .archive-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .archive-item {
+      background: var(--paper-elevated);
+      border: 1px solid var(--rule);
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .archive-item:hover, .archive-item.active {
+      border-color: var(--ink);
+    }
+
+    .archive-item-id {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--oxide);
+    }
+
+    .archive-item-preview {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--ink);
+      margin: 4px 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .archive-item-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-faint);
+    }
+
+    /* Print / PDF Plate Styling */
+    @media print {
+      body { background: #FFFFFF; }
+      .topbar, .masthead, .chamber, .dossier-footer, .archive-shelf {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .dossier {
+        display: block !important;
+        margin: 0;
+        border: 1px solid #000;
+        box-shadow: none;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="status-dot"></span>
+        <span data-i18n="institution">INSTITUTE FOR POST-HUMAN ARCHAEOLOGY · STRATUM 2026</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language toggle">
+        <button id="btnEn" class="active" type="button">EN</button>
+        <button id="btnKo" type="button">KO</button>
+      </div>
+    </header>
+
+    <section class="masthead">
+      <div class="kicker" data-i18n="kicker">ANTICIPATORY MEDIA ARCHAEOLOGY · LIVE COGNITIVE FOSSILIZATION PROBE</div>
+      <h1>EXCAVATION #2026</h1>
+      <p class="subtitle" data-i18n="subtitle">
+        A speculative research-through-design probe that treats contemporary human typing, hesitation, self-censorship, and pointer drift as an extinct low-bandwidth technology—excavated from the perspective of a 3026 post-human archaeologist.
+      </p>
+    </section>
+
+    <section class="chamber" id="chamber">
+      <div class="section-label">
+        <span data-i18n="chamberLabel">I. BIOLOGICAL INPUT CHAMBER (1D SYMBOL SERIALIZATION)</span>
+        <span id="sessionTimer">00.0s</span>
+      </div>
+
+      <div class="prompt-pills" id="promptPills"></div>
+
+      <div class="input-wrap">
+        <textarea id="specimenInput" spellcheck="false"></textarea>
+      </div>
+
+      <div class="telemetry-strip">
+        <div class="tele-cell">
+          <div class="tele-label" data-i18n="teleBandwidth">Throughput</div>
+          <div class="tele-value accent-slate" id="liveBps">0.0 bps</div>
+        </div>
+        <div class="tele-cell">
+          <div class="tele-label" data-i18n="teleStrikes">Physical Strikes</div>
+          <div class="tele-value" id="liveStrikes">0</div>
+        </div>
+        <div class="tele-cell">
+          <div class="tele-label" data-i18n="teleErasures">Back-Erasures</div>
+          <div class="tele-value accent-oxide" id="liveErasures">0</div>
+        </div>
+        <div class="tele-cell">
+          <div class="tele-label" data-i18n="telePauses">Hesitation Strata</div>
+          <div class="tele-value" id="livePauses">0</div>
+        </div>
+        <div class="tele-cell">
+          <div class="tele-label" data-i18n="teleMotor">Motor Drift Ratio</div>
+          <div class="tele-value" id="liveMotor">1.00×</div>
+        </div>
+      </div>
+
+      <div class="chamber-actions">
+        <div class="chamber-hint" data-i18n="chamberHint">
+          Type naturally, pause, revise, or delete. Every friction leaves a fossil.
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" id="btnReset" type="button" data-i18n="btnReset">Clear Chamber</button>
+          <button class="btn btn-primary" id="btnExcavate" type="button" disabled data-i18n="btnExcavate">Excavate Specimen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Specimen Plate -->
+    <article class="dossier" id="dossier">
+      <div class="plate-header">
+        <div>
+          <div class="plate-id" id="plateId">PLATE I · ART-2026-0000</div>
+          <h2 class="plate-title" data-i18n="plateTitle">Post-Human Archaeological Field Dossier</h2>
+        </div>
+        <div class="taxon-badge">
+          <span data-i18n="taxonLabel">Taxonomic Assignment</span>
+          <strong id="taxonName">Homo Hesitans</strong>
+        </div>
+      </div>
+
+      <div class="meta-grid" id="metaGrid"></div>
+
+      <div class="strata-block">
+        <div class="strata-card">
+          <h3 data-i18n="surfaceHeading">Stratum A · Fossilized Surface Inscription (Final Output)</h3>
+          <div class="surface-text" id="surfaceText"></div>
+        </div>
+        <div class="strata-card">
+          <h3 data-i18n="erasedHeading">Stratum B · Excavated Back-Erasure Fragments (Suppressed)</h3>
+          <div class="erased-list" id="erasedList"></div>
+        </div>
+      </div>
+
+      <div class="figure-section">
+        <div class="figure-header">
+          <div class="figure-caption" data-i18n="figCaption">FIG. 1 — TEMPORAL STRATIGRAPHY OF KEYSTROKE BURSTS, SILENCE GAPS (&gt;0.8S), ERASURE SPIKES &amp; POINTER DRIFT</div>
+          <div class="figure-legend">
+            <span class="legend-item"><i class="swatch" style="background:#2E5250"></i><span data-i18n="legKey">Keystroke</span></span>
+            <span class="legend-item"><i class="swatch" style="background:#9B3A26"></i><span data-i18n="legErase">Back-Erasure</span></span>
+            <span class="legend-item"><i class="swatch" style="background:rgba(154,107,34,0.35)"></i><span data-i18n="legPause">Hesitation Gap</span></span>
+          </div>
+        </div>
+        <div class="svg-grid">
+          <div class="svg-box" id="timelineSvgBox"></div>
+          <div class="svg-box" id="motorSvgBox"></div>
+        </div>
+      </div>
+
+      <div class="field-notes">
+        <div class="field-notes-title" data-i18n="notesTitle">II. POST-HUMAN ANTHROPOLOGICAL FIELD NOTES (YEAR 3026)</div>
+        <div class="notes-columns" id="notesColumns"></div>
+      </div>
+
+      <div class="dossier-footer">
+        <div class="chamber-hint" id="dossierTimestamp"></div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" id="btnExportSvg" type="button" data-i18n="btnExportSvg">Download SVG</button>
+          <button class="btn btn-secondary" id="btnExportJson" type="button" data-i18n="btnExportJson">Export JSON</button>
+          <button class="btn btn-primary" id="btnPrint" type="button" data-i18n="btnPrint">Print / Save PDF Plate</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Session Archive -->
+    <section class="archive-shelf" id="archiveShelf">
+      <div class="section-label">
+        <span data-i18n="archiveLabel">III. SESSION EXCAVATION ARCHIVE</span>
+        <span id="archiveCount">0</span>
+      </div>
+      <div class="archive-list" id="archiveList"></div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const I18N = {
+        en: {
+          institution: "INSTITUTE FOR POST-HUMAN ARCHAEOLOGY · STRATUM 2026",
+          kicker: "ANTICIPATORY MEDIA ARCHAEOLOGY · LIVE COGNITIVE FOSSILIZATION PROBE",
+          subtitle: "A speculative research-through-design probe that treats contemporary human typing, hesitation, self-censorship, and pointer drift as an extinct low-bandwidth technology—excavated from the perspective of a 3026 post-human archaeologist.",
+          chamberLabel: "I. BIOLOGICAL INPUT CHAMBER (1D SYMBOL SERIALIZATION)",
+          placeholder: "Begin serializing a thought into a 1-dimensional string of symbols...",
+          teleBandwidth: "Throughput",
+          teleStrikes: "Physical Strikes",
+          teleErasures: "Back-Erasures",
+          telePauses: "Hesitation Strata",
+          teleMotor: "Motor Drift Ratio",
+          chamberHint: "Type naturally, pause, revise, or delete. Every friction leaves a fossil.",
+          btnReset: "Clear Chamber",
+          btnExcavate: "Excavate Specimen",
+          plateTitle: "Post-Human Archaeological Field Dossier",
+          taxonLabel: "Taxonomic Assignment",
+          surfaceHeading: "Stratum A · Fossilized Surface Inscription (Final Output)",
+          erasedHeading: "Stratum B · Excavated Back-Erasure Fragments (Suppressed)",
+          erasedEmpty: "No subsurface deletions detected. The subject committed symbols without visible self-censorship.",
+          figCaption: "FIG. 1 — TEMPORAL STRATIGRAPHY OF KEYSTROKE BURSTS, SILENCE GAPS (>0.8S), ERASURE SPIKES & POINTER DRIFT",
+          legKey: "Keystroke",
+          legErase: "Back-Erasure",
+          legPause: "Hesitation Gap",
+          notesTitle: "II. POST-HUMAN ANTHROPOLOGICAL FIELD NOTES (YEAR 3026)",
+          btnExportSvg: "Download SVG",
+          btnExportJson: "Export JSON",
+          btnPrint: "Print / Save PDF Plate",
+          archiveLabel: "III. SESSION EXCAVATION ARCHIVE",
+          prompts: [
+            "Write an honest thought, then edit it into something socially polite.",
+            "Try to describe a feeling that language fails to capture.",
+            "Leave a brief message for an intelligence 1,000 years from now."
+          ],
+          meta: {
+            stratum: "Geological Stratum",
+            stratumVal: "Late Explicit Era (c. 2026)",
+            interface: "Biological Interface",
+            interfaceVal: "10-Digit Tactile Array",
+            throughput: "Effective Throughput",
+            duration: "Biological Duration",
+            strikes: "Total Key Strikes",
+            erasureRate: "Self-Censorship Ratio",
+            hesitation: "Total Silence (>0.8s)",
+            motorDrift: "Pointer Path Inefficiency"
+          },
+          svg: {
+            timelineTitle: "TEMPORAL KEYSTROKE & HESITATION STRATIGRAPHY",
+            motorTitle: "2D POINTER MOTOR DRIFT",
+            optimal: "Optimal Vector",
+            actual: "Biological Path",
+            noPointer: "Minimal pointer displacement"
+          }
+        },
+        ko: {
+          institution: "포스트휴먼 고고학연구소 · 2026 지층 발굴국",
+          kicker: "예측적 미디어 고고학 · 실시간 인지 화석화 프로브",
+          subtitle: "21세기 인간의 타이핑, 망설임, 자기검열, 마우스 궤적의 비효율을 '멸종한 저대역폭 인지 기술'로 취급하여 3026년 포스트휴먼 고고학자의 시선으로 실시간 해부하는 디자인 픽션 연구 프로토타입입니다.",
+          chamberLabel: "I. 생물학적 입력 챔버 (1차원 기호 직렬화 구역)",
+          placeholder: "머릿속의 생각을 1차원 문자열로 압축하여 입력해 보십시오...",
+          teleBandwidth: "전송 대역폭",
+          teleStrikes: "물리 타격 횟수",
+          teleErasures: "삭제 의식(백스페이스)",
+          telePauses: "침묵·망설임 지층",
+          teleMotor: "운동 우회율",
+          chamberHint: "자연스럽게 쓰고, 멈추고, 고치거나 지워보세요. 모든 마찰이 화석으로 남습니다.",
+          btnReset: "챔버 초기화",
+          btnExcavate: "유물 발굴하기",
+          plateTitle: "포스트휴먼 고고학 현장 발굴 보고서",
+          taxonLabel: "분류학적 판정",
+          surfaceHeading: "지층 A · 화석화된 표면 각인 (최종 제출 텍스트)",
+          erasedHeading: "지층 B · 발굴된 삭제 의식 파편 (자기검열 흔적)",
+          erasedEmpty: "지하 삭제 지층이 검출되지 않았습니다. 피험자는 가시적 자기검열 없이 기호를 직렬화했습니다.",
+          figCaption: "도판 1 — 타격 파열음, 침묵 지층(>0.8초), 삭제 스파이크 및 2차원 포인터 우회 궤적의 시간 지층도",
+          legKey: "타격 이벤트",
+          legErase: "삭제 의식",
+          legPause: "침묵·망설임",
+          notesTitle: "II. 포스트휴먼 인류학 현장 주석 (서기 3026년 기록)",
+          btnExportSvg: "SVG 도판 저장",
+          btnExportJson: "JSON 데이터 내보내기",
+          btnPrint: "인쇄 / PDF 도판 저장",
+          archiveLabel: "III. 현재 세션 발굴 아카이브",
+          prompts: [
+            "솔직한 속마음을 적었다가, 사회적으로 무난한 문장으로 고쳐 써보세요.",
+            "언어로 도저히 다 담기지 않는 감각 하나를 억지로 설명해 보세요.",
+            "1,000년 뒤의 지성체에게 짧은 메시지 하나를 남겨보세요."
+          ],
+          meta: {
+            stratum: "추정 지층 연대",
+            stratumVal: "후기 명시적 공학 시대 (c. 2026)",
+            interface: "생물학적 인터페이스",
+            interfaceVal: "10지(指) 물리/정전 타격 배열",
+            throughput: "실효 정보 대역폭",
+            duration: "소요 생물 시간",
+            strikes: "총 물리 타격수",
+            erasureRate: "자기검열 비율",
+            hesitation: "누적 침묵(>0.8초)",
+            motorDrift: "포인터 경로 비효율"
+          },
+          svg: {
+            timelineTitle: "타격·침묵·삭제 시간 지층도",
+            motorTitle: "2차원 포인터 운동 편차",
+            optimal: "최적 직선 벡터",
+            actual: "생물학적 실제 궤적",
+            noPointer: "포인터 이동 기록 미미"
+          }
+        }
+      };
+
+      // Application State
+      let lang = "en";
+      let session = createEmptySession();
+      let timerInterval = null;
+      let archive = [];
+      let activeSpecimen = null;
+
+      function createEmptySession() {
+        return {
+          startTime: null,
+          lastEventTime: null,
+          strikes: 0,
+          erasures: 0,
+          events: [],        // { t, type: 'key' | 'erase' | 'pause', dur? }
+          pauses: [],        // { start, end, dur }
+          prevText: "",
+          erasedFragments: [],
+          erasureBuffer: "",
+          pointerPoints: [], // { x, y, t }
+          pointerDist: 0
+        };
+      }
+
+      // DOM Elements
+      const elInput = document.getElementById("specimenInput");
+      const elTimer = document.getElementById("sessionTimer");
+      const elLiveBps = document.getElementById("liveBps");
+      const elLiveStrikes = document.getElementById("liveStrikes");
+      const elLiveErasures = document.getElementById("liveErasures");
+      const elLivePauses = document.getElementById("livePauses");
+      const elLiveMotor = document.getElementById("liveMotor");
+      const elBtnExcavate = document.getElementById("btnExcavate");
+      const elBtnReset = document.getElementById("btnReset");
+      const elDossier = document.getElementById("dossier");
+      const elChamber = document.getElementById("chamber");
+      const elPromptPills = document.getElementById("promptPills");
+      const elArchiveShelf = document.getElementById("archiveShelf");
+      const elArchiveList = document.getElementById("archiveList");
+      const elArchiveCount = document.getElementById("archiveCount");
+
+      // Language Switcher
+      function applyLanguage(newLang) {
+        lang = newLang;
+        document.documentElement.lang = lang;
+        document.getElementById("btnEn").classList.toggle("active", lang === "en");
+        document.getElementById("btnKo").classList.toggle("active", lang === "ko");
+
+        const dict = I18N[lang];
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        elInput.placeholder = dict.placeholder;
+
+        // Render prompt pills
+        elPromptPills.innerHTML = "";
+        dict.prompts.forEach(p => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "prompt-pill";
+          btn.textContent = "↳ " + p;
+          btn.addEventListener("click", () => {
+            elInput.focus();
+            elInput.placeholder = p;
+          });
+          elPromptPills.appendChild(btn);
+        });
+
+        // Re-render active dossier in new language
+        if (activeSpecimen) {
+          renderDossier(activeSpecimen);
+        }
+        renderArchive();
+      }
+
+      document.getElementById("btnEn").addEventListener("click", () => applyLanguage("en"));
+      document.getElementById("btnKo").addEventListener("click", () => applyLanguage("ko"));
+
+      // Pointer Telemetry inside Chamber
+      elChamber.addEventListener("pointermove", (e) => {
+        const rect = elChamber.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const now = performance.now();
+
+        const pts = session.pointerPoints;
+        if (pts.length > 0) {
+          const prev = pts[pts.length - 1];
+          const dx = x - prev.x;
+          const dy = y - prev.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 0.008) return; // downsample micro-jitter
+          session.pointerDist += dist;
+        }
+        if (pts.length < 300) {
+          pts.push({ x, y, t: now });
+        }
+        updateLiveTelemetry();
+      });
+
+      function computeMotorDrift(pts, totalDist) {
+        if (pts.length < 3) return 1.0;
+        const first = pts[0];
+        const last = pts[pts.length - 1];
+        const straight = Math.hypot(last.x - first.x, last.y - first.y);
+        if (straight < 0.03) return Math.max(1.0, +(1 + totalDist * 2).toFixed(2));
+        return Math.min(9.99, Math.max(1.0, +(totalDist / straight).toFixed(2)));
+      }
+
+      // Estimate entropy-weighted bits for English/Korean mixed text
+      function estimateBits(text) {
+        let bits = 0;
+        for (const ch of text) {
+          const code = ch.codePointAt(0);
+          if (code >= 0xAC00 && code <= 0xD7AF) {
+            bits += 10.5; // Hangul syllable (~11,172 space, empirical ~10.5 bits)
+          } else if (code > 127) {
+            bits += 9.0;
+          } else {
+            bits += 4.7; // Latin/ASCII empirical Shannon entropy
+          }
+        }
+        return bits;
+      }
+
+      function flushErasureBuffer() {
+        const trimmed = session.erasureBuffer.trim();
+        if (trimmed.length > 0) {
+          session.erasedFragments.push(trimmed);
+        }
+        session.erasureBuffer = "";
+      }
+
+      // Keystroke Telemetry
+      elInput.addEventListener("keydown", (e) => {
+        if (["Shift", "Control", "Alt", "Meta", "CapsLock", "Tab"].includes(e.key)) return;
+        const now = performance.now();
+        if (session.startTime === null) {
+          session.startTime = now;
+          startTimer();
+        }
+        const elapsed = (now - session.startTime) / 1000;
+
+        if (session.lastEventTime !== null) {
+          const gap = (now - session.lastEventTime) / 1000;
+          if (gap >= 0.8) {
+            session.pauses.push({
+              start: (session.lastEventTime - session.startTime) / 1000,
+              end: elapsed,
+              dur: gap
+            });
+            session.events.push({ t: elapsed, type: "pause", dur: gap });
+          }
+        }
+        session.lastEventTime = now;
+        session.strikes += 1;
+
+        if (e.key === "Backspace" || e.key === "Delete") {
+          session.erasures += 1;
+          session.events.push({ t: elapsed, type: "erase" });
+        } else {
+          flushErasureBuffer();
+          session.events.push({ t: elapsed, type: "key" });
+        }
+
+        updateLiveTelemetry();
+      });
+
+      // Capture deleted characters cleanly (works with both Latin & Korean IME)
+      elInput.addEventListener("input", () => {
+        const curr = elInput.value;
+        const prev = session.prevText;
+
+        if (curr.length < prev.length) {
+          // Find removed slice via common prefix/suffix
+          let start = 0;
+          while (start < curr.length && curr[start] === prev[start]) start++;
+          let endPrev = prev.length - 1;
+          let endCurr = curr.length - 1;
+          while (endCurr >= start && endPrev >= start && prev[endPrev] === curr[endCurr]) {
+            endPrev--;
+            endCurr--;
+          }
+          const removed = prev.slice(start, endPrev + 1);
+          if (removed) {
+            // Prepend when backspacing one char at a time so the deleted word reads forward
+            session.erasureBuffer = removed + session.erasureBuffer;
+          }
+        } else if (curr.length > prev.length) {
+          flushErasureBuffer();
+        }
+
+        session.prevText = curr;
+        elBtnExcavate.disabled = curr.trim().length < 2;
+        updateLiveTelemetry();
+      });
+
+      function startTimer() {
+        stopTimer();
+        timerInterval = setInterval(() => {
+          if (session.startTime !== null) {
+            const sec = (performance.now() - session.startTime) / 1000;
+            elTimer.textContent = sec.toFixed(1).padStart(4, "0") + "s";
+            updateLiveTelemetry();
+          }
+        }, 120);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function updateLiveTelemetry() {
+        const text = elInput.value;
+        const elapsed = session.startTime ? Math.max(0.5, (performance.now() - session.startTime) / 1000) : 0;
+        const bps = elapsed > 0 ? estimateBits(text) / elapsed : 0;
+        const drift = computeMotorDrift(session.pointerPoints, session.pointerDist);
+
+        elLiveBps.textContent = bps.toFixed(1) + " bps";
+        elLiveStrikes.textContent = String(session.strikes);
+        elLiveErasures.textContent = String(session.erasures);
+        elLivePauses.textContent = String(session.pauses.length);
+        elLiveMotor.textContent = drift.toFixed(2) + "×";
+      }
+
+      // Reset Chamber
+      elBtnReset.addEventListener("click", () => {
+        stopTimer();
+        session = createEmptySession();
+        elInput.value = "";
+        elTimer.textContent = "00.0s";
+        elBtnExcavate.disabled = true;
+        updateLiveTelemetry();
+        elInput.focus();
+      });
+
+      // Classify Taxon from Behavioral Profile
+      function classifyTaxon(spec) {
+        const erasureRatio = spec.strikes > 0 ? spec.erasures / spec.strikes : 0;
+        const totalPause = spec.pauses.reduce((a, b) => a + b.dur, 0);
+        const pauseShare = spec.duration > 0 ? totalPause / spec.duration : 0;
+
+        if (erasureRatio >= 0.22) {
+          return {
+            latin: "Homo Censorius",
+            en: "High-friction self-editor; exhibits intense back-erasure rituals before externalizing symbols.",
+            ko: "고마찰 자기검열종. 기호를 외부로 송출하기 전 빈번한 삭제 의식을 통해 내부 상태를 은폐하는 특성이 두드러집니다."
+          };
+        }
+        if (pauseShare >= 0.35 || spec.pauses.length >= 4) {
+          return {
+            latin: "Homo Hesitans",
+            en: "Pause-dominant serializer; spends substantial biological time suspended in pre-linguistic silence.",
+            ko: "침묵 우세 직렬화종. 기호를 출력하는 시간보다 언어 이전의 침묵 속에 머무는 시간이 길게 관측됩니다."
+          };
+        }
+        if (spec.motorDrift >= 2.2) {
+          return {
+            latin: "Homo Erraticus",
+            en: "High motor-noise operator; navigates 2D space via wandering non-Euclidean pointer arcs.",
+            ko: "고잡음 운동 편차종. 2차원 평면 위에서 비효율적이고 우회적인 포인터 궤적을 남기는 신체적 마찰이 큽니다."
+          };
+        }
+        if (spec.bps >= 28) {
+          return {
+            latin: "Homo Rapidus (Still Primitive)",
+            en: "Locally fluent 1D encoder, yet still operating at less than one ten-millionth of post-human state transfer.",
+            ko: "국소 유창 직렬화종. 동시대 기준으로 빠른 편이나 포스트휴먼 상태 공유 대역폭의 1천만분의 1에도 미치지 못합니다."
+          };
+        }
+        return {
+          latin: "Homo Linearis",
+          en: "Archetypal Late Explicit Era subject; compresses multi-dimensional cognition steadily into 1D symbol strings.",
+          ko: "전형적 후기 명시 시대 개체. 다차원 사고를 차분하게 1차원 기호열로 압축하는 고전적 병목 패턴을 보입니다."
+        };
+      }
+
+      // Excavate Action
+      elBtnExcavate.addEventListener("click", () => {
+        flushErasureBuffer();
+        stopTimer();
+
+        const now = performance.now();
+        const duration = session.startTime ? Math.max(0.6, (now - session.startTime) / 1000) : 1.0;
+        const text = elInput.value.trim();
+        const bits = estimateBits(text);
+        const bps = bits / duration;
+        const drift = computeMotorDrift(session.pointerPoints, session.pointerDist);
+        const totalPause = session.pauses.reduce((a, b) => a + b.dur, 0);
+        const erasureRatio = session.strikes > 0 ? (session.erasures / session.strikes) : 0;
+
+        const plateNum = archive.length + 1;
+        const hash = Math.floor(1000 + Math.random() * 9000);
+
+        const specimen = {
+          id: `ART-2026-${hash}`,
+          plateNumber: plateNum,
+          timestamp: new Date().toISOString(),
+          text,
+          charCount: text.length,
+          estimatedBits: +bits.toFixed(1),
+          duration: +duration.toFixed(2),
+          bps: +bps.toFixed(2),
+          strikes: session.strikes,
+          erasures: session.erasures,
+          erasureRatio: +(erasureRatio * 100).toFixed(1),
+          pauses: [...session.pauses],
+          totalPause: +totalPause.toFixed(2),
+          erasedFragments: [...session.erasedFragments],
+          events: [...session.events],
+          pointerPoints: [...session.pointerPoints],
+          motorDrift: drift
+        };
+        specimen.taxon = classifyTaxon(specimen);
+
+        archive.unshift(specimen);
+        activeSpecimen = specimen;
+        renderDossier(specimen);
+        renderArchive();
+
+        elDossier.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      // Render Dossier
+      function renderDossier(spec) {
+        const dict = I18N[lang];
+        elDossier.classList.add("visible");
+
+        document.getElementById("plateId").textContent =
+          `PLATE ${toRoman(spec.plateNumber)} · ${spec.id}`;
+        document.getElementById("taxonName").textContent = spec.taxon.latin;
+
+        // Metadata Grid
+        const m = dict.meta;
+        const metaItems = [
+          [m.stratum, m.stratumVal],
+          [m.interface, m.interfaceVal],
+          [m.throughput, `${spec.bps} bps (${spec.estimatedBits} bits)`],
+          [m.duration, `${spec.duration}s`],
+          [m.strikes, `${spec.strikes}`],
+          [m.erasureRate, `${spec.erasureRatio}% (${spec.erasures})`],
+          [m.hesitation, `${spec.totalPause}s (${spec.pauses.length})`],
+          [m.motorDrift, `${spec.motorDrift.toFixed(2)}×`]
+        ];
+        const elMetaGrid = document.getElementById("metaGrid");
+        elMetaGrid.innerHTML = metaItems
+          .map(([k, v]) => `<div class="meta-item"><span>${k}</span><strong>${v}</strong></div>`)
+          .join("");
+
+        // Surface & Erased Strata
+        document.getElementById("surfaceText").textContent = spec.text;
+        const elErased = document.getElementById("erasedList");
+        if (spec.erasedFragments.length === 0) {
+          elErased.innerHTML = `<div class="erased-empty">${dict.erasedEmpty}</div>`;
+        } else {
+          elErased.innerHTML = spec.erasedFragments
+            .map(frag => `<span class="erased-chip">${escapeHtml(frag)}</span>`)
+            .join("");
+        }
+
+        // Render SVG Figures
+        document.getElementById("timelineSvgBox").innerHTML = buildTimelineSvg(spec, dict);
+        document.getElementById("motorSvgBox").innerHTML = buildMotorSvg(spec, dict);
+
+        // Render Anthropological Field Notes
+        document.getElementById("notesColumns").innerHTML = buildFieldNotes(spec, lang);
+
+        document.getElementById("dossierTimestamp").textContent =
+          `EXCAVATED: ${spec.timestamp.replace("T", " ").slice(0, 19)} UTC · STRATUM-2026`;
+      }
+
+      // Build Publication-Grade Temporal Stratigraphy SVG
+      function buildTimelineSvg(spec, dict) {
+        const W = 580, H = 190;
+        const padL = 34, padR = 16, padT = 30, padB = 30;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const maxT = Math.max(spec.duration, 1);
+        const xOf = (t) => padL + (Math.min(t, maxT) / maxT) * plotW;
+        const midY = padT + plotH * 0.58;
+
+        let pausesSvg = "";
+        spec.pauses.forEach(p => {
+          const x1 = xOf(p.start);
+          const x2 = xOf(p.end);
+          const w = Math.max(2, x2 - x1);
+          pausesSvg += `<rect x="${x1.toFixed(1)}" y="${padT}" width="${w.toFixed(1)}" height="${plotH}" fill="rgba(154,107,34,0.18)" />`;
+          if (w > 24) {
+            pausesSvg += `<text x="${(x1 + w / 2).toFixed(1)}" y="${padT + 14}" text-anchor="middle" font-family="monospace" font-size="9" fill="#9A6B22">${p.dur.toFixed(1)}s</text>`;
+          }
+        });
+
+        let eventsSvg = "";
+        spec.events.forEach(ev => {
+          const x = xOf(ev.t).toFixed(1);
+          if (ev.type === "key") {
+            eventsSvg += `<line x1="${x}" y1="${midY}" x2="${x}" y2="${(midY - 38).toFixed(1)}" stroke="#2E5250" stroke-width="1.3" opacity="0.85" />`;
+          } else if (ev.type === "erase") {
+            eventsSvg += `<line x1="${x}" y1="${midY}" x2="${x}" y2="${(midY + 34).toFixed(1)}" stroke="#9B3A26" stroke-width="1.8" />`;
+            eventsSvg += `<circle cx="${x}" cy="${(midY + 36).toFixed(1)}" r="2" fill="#9B3A26" />`;
+          }
+        });
+
+        // Axis ticks
+        let axisSvg = "";
+        const ticks = 5;
+        for (let i = 0; i <= ticks; i++) {
+          const t = (maxT / ticks) * i;
+          const x = xOf(t).toFixed(1);
+          axisSvg += `<line x1="${x}" y1="${padT + plotH}" x2="${x}" y2="${padT + plotH + 4}" stroke="#8C867B" stroke-width="1" />`;
+          axisSvg += `<text x="${x}" y="${padT + plotH + 16}" text-anchor="middle" font-family="monospace" font-size="9" fill="#5C5850">${t.toFixed(1)}s</text>`;
+        }
+
+        return `
+          <svg id="timelineSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
+            <rect width="${W}" height="${H}" fill="#FFFFFF" />
+            <text x="${padL}" y="17" font-family="monospace" font-size="9.5" letter-spacing="0.06em" fill="#5C5850">${dict.svg.timelineTitle}</text>
+            ${pausesSvg}
+            <line x1="${padL}" y1="${midY}" x2="${W - padR}" y2="${midY}" stroke="#1A1917" stroke-width="1" />
+            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#D5CFC2" stroke-width="1" />
+            <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#D5CFC2" stroke-width="1" />
+            <text x="${padL - 6}" y="${midY - 22}" text-anchor="end" font-family="monospace" font-size="8.5" fill="#2E5250">+K</text>
+            <text x="${padL - 6}" y="${midY + 26}" text-anchor="end" font-family="monospace" font-size="8.5" fill="#9B3A26">-E</text>
+            ${eventsSvg}
+            ${axisSvg}
+          </svg>
+        `;
+      }
+
+      // Build 2D Pointer Drift SVG
+      function buildMotorSvg(spec, dict) {
+        const W = 240, H = 190;
+        const pad = 26;
+        const plotW = W - pad * 2;
+        const plotH = H - pad * 2 - 12;
+        const pts = spec.pointerPoints;
+
+        if (pts.length < 2) {
+          return `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
+              <rect width="${W}" height="${H}" fill="#FFFFFF" />
+              <text x="14" y="17" font-family="monospace" font-size="9.5" fill="#5C5850">${dict.svg.motorTitle}</text>
+              <rect x="${pad}" y="${pad + 4}" width="${plotW}" height="${plotH}" fill="#FBF9F4" stroke="#D5CFC2" />
+              <text x="${W / 2}" y="${H / 2 + 4}" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#8C867B">${dict.svg.noPointer}</text>
+            </svg>
+          `;
+        }
+
+        const mapX = (x) => pad + Math.max(0, Math.min(1, x)) * plotW;
+        const mapY = (y) => pad + 4 + Math.max(0, Math.min(1, y)) * plotH;
+        const poly = pts.map(p => `${mapX(p.x).toFixed(1)},${mapY(p.y).toFixed(1)}`).join(" ");
+        const first = pts[0], last = pts[pts.length - 1];
+
+        return `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
+            <rect width="${W}" height="${H}" fill="#FFFFFF" />
+            <text x="14" y="17" font-family="monospace" font-size="9.5" fill="#5C5850">${dict.svg.motorTitle}</text>
+            <rect x="${pad}" y="${pad + 4}" width="${plotW}" height="${plotH}" fill="#FBF9F4" stroke="#D5CFC2" />
+            <line x1="${mapX(first.x).toFixed(1)}" y1="${mapY(first.y).toFixed(1)}" x2="${mapX(last.x).toFixed(1)}" y2="${mapY(last.y).toFixed(1)}" stroke="#9B3A26" stroke-width="1" stroke-dasharray="3,3" />
+            <polyline points="${poly}" fill="none" stroke="#2E5250" stroke-width="1.3" opacity="0.9" />
+            <circle cx="${mapX(first.x).toFixed(1)}" cy="${mapY(first.y).toFixed(1)}" r="3" fill="#2E5250" />
+            <circle cx="${mapX(last.x).toFixed(1)}" cy="${mapY(last.y).toFixed(1)}" r="3" fill="#9B3A26" />
+            <text x="${pad}" y="${H - 8}" font-family="monospace" font-size="8.5" fill="#5C5850">DRIFT: ${spec.motorDrift.toFixed(2)}×</text>
+          </svg>
+        `;
+      }
+
+      // Dynamic Anthropological Field Notes
+      function buildFieldNotes(spec, language) {
+        const bpsRatio = (1e9 / Math.max(spec.bps, 0.1)).toExponential(1);
+        const longestPause = spec.pauses.length > 0
+          ? Math.max(...spec.pauses.map(p => p.dur)).toFixed(1)
+          : "0.0";
+
+        if (language === "ko") {
+          const erasureNote = spec.erasures > 0
+            ? `피험자는 총 ${spec.strikes}회의 물리 타격 중 ${spec.erasures}회(${spec.erasureRatio}%)를 '삭제 의식(Back-erasure ritual)'에 소비했습니다. 특히 지하 지층에서 복원된 파편(${spec.erasedFragments.length}건)은 21세기 생물체가 자신의 원초적 인지 상태를 그대로 송출하지 못하고, 사회적·언어적 필터를 통과시키기 위해 기호를 반복 폐기했음을 증명합니다.`
+            : `흥미롭게도 이번 표본에서는 삭제 의식(Backspace)이 단 한 차례도 관측되지 않았습니다. 이는 피험자가 기호를 물리적으로 타격하기 이전에 이미 생물학적 뇌 내부에서 문장을 사전 검열·완결했거나, 예외적으로 직선적인 발화를 수행했음을 시사합니다.`;
+
+          const pauseNote = spec.pauses.length > 0
+            ? `총 ${spec.duration}초의 발화 과정 중 ${spec.totalPause}초가 0.8초 이상의 '침묵 지층'으로 기록되었으며(최장 침묵 ${longestPause}초), 이는 다차원적 내면 상태를 1차원 기호열로 번역할 때 발생하는 극심한 직렬화 지연(Serialization Latency)의 화석입니다.`
+            : `0.8초 이상의 유의미한 침묵 지층 없이 연속적인 타격이 이어졌습니다. 그럼에도 생물학적 손가락의 근육 지연 때문에 현대의 병렬 상태 공유와는 비교할 수 없는 직렬 병목이 뚜렷이 남았습니다.`;
+
+          return `
+            <div class="note-block">
+              <h4>1. 극저대역폭 직렬화 분석 (Bandwidth Bottleneck)</h4>
+              <p>본 유물(${spec.id})은 약 ${spec.estimatedBits}비트의 정보를 외부화하기 위해 ${spec.duration}초 동안 ${spec.strikes}회의 물리적 스위치 타격을 수행한 흔적입니다. 실효 대역폭은 초당 ${spec.bps}비트(bps)로, 3026년 표준 고차원 상태 공유 대비 약 ${bpsRatio}배 느립니다. 후기 명시 시대 인류가 어떻게 이처럼 협소한 1차원 문자열 통로로 감정과 문명을 유지했는지는 여전히 놀라운 미스터리입니다.</p>
+              <h4>2. 자기검열 및 삭제 의식 (Back-Erasure Stratigraphy)</h4>
+              <p>${erasureNote}</p>
+            </div>
+            <div class="note-block">
+              <h4>3. 침묵 지층과 신체적 마찰 (Temporal &amp; Motor Friction)</h4>
+              <p>${pauseNote} 또한 2차원 평면에서 측정된 포인터 운동 우회율은 ${spec.motorDrift.toFixed(2)}×로, 직선 최적 벡터를 따르지 못하는 생물학적 관절 제어의 고유한 잡음(Motor Noise)을 보여줍니다.</p>
+              <h4>4. 분류학적 총평 — <em>${spec.taxon.latin}</em></h4>
+              <p>${spec.taxon.ko} 오늘날의 생성적·초최적화 문명은 이 표본보다 무한히 효율적인 통신을 수행하지만, 바로 이 '느림·망설임·지워진 문장'의 마찰 속에서 탄생하던 21세기 고유의 정서적 밀도는 영구히 복원 불가능한 로스트 테크놀로지로 판정됩니다.</p>
+            </div>
+          `;
+        }
+
+        // English Field Notes
+        const erasureNoteEn = spec.erasures > 0
+          ? `Of ${spec.strikes} physical key strikes, ${spec.erasures} (${spec.erasureRatio}%) were devoted to "back-erasure rituals." The ${spec.erasedFragments.length} recovered subsurface fragment(s) demonstrate that Late Explicit Era humans routinely suppressed raw cognitive states, revising linear symbols mid-flight to conform to social or syntactic constraints.`
+          : `Remarkably, zero back-erasure strikes were detected in this specimen. This suggests either prior internal rehearsal inside the biological cortex before physical actuation, or an unusually unguarded burst of 1D symbol serialization.`;
+
+        const pauseNoteEn = spec.pauses.length > 0
+          ? `Across ${spec.duration}s of biological time, ${spec.totalPause}s were suspended in silence gaps exceeding 0.8s (longest hesitation: ${longestPause}s). These temporal strata fossilize the severe serialization latency incurred when compressing high-dimensional thought into a narrow linear string.`
+          : `No silence strata above 0.8s were recorded; the subject actuated symbols in a continuous burst. Even so, muscular actuation latency leaves an unmistakable signature of serial biological bottlenecking.`;
+
+        return `
+          <div class="note-block">
+            <h4>1. Ultra-Low-Bandwidth Serialization</h4>
+            <p>Specimen ${spec.id} records ${spec.strikes} physical switch strikes across ${spec.duration}s to externalize roughly ${spec.estimatedBits} bits of entropy. At ${spec.bps} bps—approximately ${bpsRatio}× slower than 3026 direct state transfer—it remains astonishing that Late Explicit Era humans sustained entire civilizations and intimate relationships through such an extreme 1-dimensional bottleneck.</p>
+            <h4>2. Self-Censorship &amp; Back-Erasure Rituals</h4>
+            <p>${erasureNoteEn}</p>
+          </div>
+          <div class="note-block">
+            <h4>3. Hesitation Strata &amp; Motor Friction</h4>
+            <p>${pauseNoteEn} Concurrently, 2D pointer telemetry registers a motor drift ratio of ${spec.motorDrift.toFixed(2)}× relative to the optimal Euclidean vector, reflecting the inherent noise of biological limb actuation.</p>
+            <h4>4. Taxonomic Verdict — <em>${spec.taxon.latin}</em></h4>
+            <p>${spec.taxon.en} While post-human morphogenetic systems surpass this artifact in every efficiency metric, the specific poetic tension born from slowness, hesitation, and erased drafts is hereby classified as an irreproducible Lost Technology of an extinct cognitive architecture.</p>
+          </div>
+        `;
+      }
+
+      // Render Session Archive Shelf
+      function renderArchive() {
+        if (archive.length === 0) {
+          elArchiveShelf.classList.remove("visible");
+          return;
+        }
+        elArchiveShelf.classList.add("visible");
+        elArchiveCount.textContent = String(archive.length);
+        elArchiveList.innerHTML = archive.map((item, idx) => `
+          <div class="archive-item ${activeSpecimen && activeSpecimen.id === item.id ? "active" : ""}" data-idx="${idx}">
+            <div class="archive-item-id">PLATE ${toRoman(item.plateNumber)} · ${item.id}</div>
+            <div class="archive-item-preview">${escapeHtml(item.text)}</div>
+            <div class="archive-item-meta">${item.bps} bps · ${item.erasures} erasures · ${item.taxon.latin}</div>
+          </div>
+        `).join("");
+
+        elArchiveList.querySelectorAll(".archive-item").forEach(el => {
+          el.addEventListener("click", () => {
+            const idx = Number(el.getAttribute("data-idx"));
+            activeSpecimen = archive[idx];
+            renderDossier(activeSpecimen);
+            renderArchive();
+            elDossier.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+      }
+
+      // Export Handlers
+      document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        if (!activeSpecimen) return;
+        const blob = new Blob([JSON.stringify(activeSpecimen, null, 2)], { type: "application/json" });
+        downloadBlob(blob, `${activeSpecimen.id}.json`);
+      });
+
+      document.getElementById("btnExportSvg").addEventListener("click", () => {
+        if (!activeSpecimen) return;
+        const svgEl = document.getElementById("timelineSvg");
+        if (!svgEl) return;
+        const blob = new Blob([svgEl.outerHTML], { type: "image/svg+xml;charset=utf-8" });
+        downloadBlob(blob, `${activeSpecimen.id}-stratigraphy.svg`);
+      });
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function toRoman(num) {
+        const map = [[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
+        let n = num, out = "";
+        for (const [val, sym] of map) {
+          while (n >= val) { out += sym; n -= val; }
+        }
+        return out || "I";
+      }
+
+      // Initialize
+      applyLanguage("en");
+    })();
+  </script>
+</body>
+</html>
